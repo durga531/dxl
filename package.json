@@ -1,0 +1,11 @@
+{
+  "name": "dxl-equity-decision-engine",
+  "version": "1.0.0",
+  "description": "Professional-grade equity research and execution decision engine",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  }
+}
