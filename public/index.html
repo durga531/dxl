@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DXL Equity Decision Engine</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.1/dist/chartjs-chart-financial.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>DXL Equity Research & Execution Decision Engine</h1>
+      <div class="controls">
+        <select id="tickerSelect"></select>
+        <button id="addTickerBtn">Add</button>
+        <input id="newTickerInput" placeholder="e.g. MSFT" />
+        <select id="timeframeSelect">
+          <option value="6mo">6M</option>
+          <option value="1y" selected>1Y</option>
+          <option value="2y">2Y</option>
+          <option value="5y">5Y</option>
+        </select>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="explorer">Stock Explorer</button>
+      <button class="tab" data-tab="portfolio">Portfolio</button>
+      <button class="tab" data-tab="signals">Signals</button>
+    </nav>
+
+    <main>
+      <section id="dashboard" class="tab-pane active">
+        <div class="grid two">
+          <article class="card">
+            <h2>Stock Analysis Card</h2>
+            <div id="stockCard"></div>
+          </article>
+          <article class="card">
+            <h2>Decision Test</h2>
+            <div id="decisionTest"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <h2>Interactive Chart</h2>
+          <div class="chart-controls">
+            <label><input type="checkbox" id="showBB" checked /> Bollinger</label>
+            <label><input type="checkbox" id="showSMA20" checked /> SMA20</label>
+            <label><input type="checkbox" id="showSMA50" checked /> SMA50</label>
+            <label><input type="checkbox" id="showSMA200" checked /> SMA200</label>
+            <label><input type="checkbox" id="showVWAP" checked /> Anchored VWAP</label>
+            <select id="anchorMode">
+              <option value="low" selected>Anchor: 52W Low</option>
+              <option value="high">Anchor: Major High</option>
+              <option value="earnings">Anchor: Last Earnings Proxy</option>
+              <option value="manual">Anchor: Manual Date</option>
+            </select>
+            <input type="date" id="manualAnchorDate" />
+          </div>
+          <canvas id="priceChart"></canvas>
+        </article>
+      </section>
+
+      <section id="explorer" class="tab-pane">
+        <div class="grid three" id="themeBoard"></div>
+        <article class="card">
+          <h2>Scenario Analysis (Bear / Base / Bull)</h2>
+          <div id="scenarioTable"></div>
+        </article>
+        <article class="card">
+          <h2>Monte Carlo (1,000 sims)</h2>
+          <div id="monteCarloOutput"></div>
+        </article>
+        <article class="card">
+          <h2>Reverse DCF</h2>
+          <div id="reverseDcf"></div>
+        </article>
+        <article class="card">
+          <h2>Multi-Bagger Detector</h2>
+          <div id="multibagger"></div>
+        </article>
+        <article class="card">
+          <h2>Value Trap Detector</h2>
+          <div id="valueTrap"></div>
+        </article>
+      </section>
+
+      <section id="portfolio" class="tab-pane">
+        <article class="card">
+          <h2>Portfolio Allocations</h2>
+          <table id="portfolioTable"></table>
+          <button id="rebalanceBtn">Rebalance by Signals</button>
+        </article>
+      </section>
+
+      <section id="signals" class="tab-pane">
+        <article class="card">
+          <h2>Signal Matrix</h2>
+          <table id="signalsTable"></table>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
